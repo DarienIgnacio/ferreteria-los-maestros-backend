@@ -36,7 +36,7 @@ public class Producto {
 
   private String imagen;
 
-  @ManyToOne(optional = false)
-  @JoinColumn(name = "categoria_id", nullable = false)
-  private Categoria categoria;
+  @NotNull
+  @Column(name = "categoria_id", nullable = false)
+  private Long categoriaId;
 }

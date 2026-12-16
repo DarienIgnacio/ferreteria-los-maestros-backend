@@ -5,7 +5,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import ferreteria_backend.model.Producto;
-import ferreteria_backend.repository.CategoriaRepository;
 import ferreteria_backend.repository.ProductoRepository;
 
 @Configuration
@@ -14,7 +13,7 @@ public class DatosInicialesTienda {
   @Bean
   CommandLineRunner cargarCatalogoInicial(ProductoRepository prodRepo) {
     return args -> {
-      if (catRepo.count() == 0) {
+      if (prodRepo.count() == 0) {
         Producto p1 = new Producto();
         p1.setCodigo("TAL-001");
         p1.setNombre("Taladro Percutor 650W");
@@ -22,7 +21,7 @@ public class DatosInicialesTienda {
         p1.setPrecio(45990);
         p1.setStock(15);
         p1.setImagen("https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400");
-        p1.setCategoria(electricas);
+        p1.setCategoriaId(1L);
         prodRepo.save(p1);
 
         Producto p2 = new Producto();
@@ -32,7 +31,7 @@ public class DatosInicialesTienda {
         p2.setPrecio(12990);
         p2.setStock(30);
         p2.setImagen("https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?w=400");
-        p2.setCategoria(manuales);
+        p2.setCategoriaId(2L);
         prodRepo.save(p2);
       }
     };
