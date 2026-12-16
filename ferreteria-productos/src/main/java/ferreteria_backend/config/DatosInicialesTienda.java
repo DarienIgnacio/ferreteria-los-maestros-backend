@@ -4,7 +4,6 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import ferreteria_backend.model.Categoria;
 import ferreteria_backend.model.Producto;
 import ferreteria_backend.repository.CategoriaRepository;
 import ferreteria_backend.repository.ProductoRepository;
@@ -13,19 +12,9 @@ import ferreteria_backend.repository.ProductoRepository;
 public class DatosInicialesTienda {
 
   @Bean
-  CommandLineRunner cargarCatalogoInicial(CategoriaRepository catRepo, ProductoRepository prodRepo) {
+  CommandLineRunner cargarCatalogoInicial(ProductoRepository prodRepo) {
     return args -> {
       if (catRepo.count() == 0) {
-        Categoria electricas = new Categoria();
-        electricas.setNombre("Herramientas Eléctricas");
-        electricas.setDescripcion("Taladros, sierras y esmeriles");
-        catRepo.save(electricas);
-
-        Categoria manuales = new Categoria();
-        manuales.setNombre("Herramientas Manuales");
-        manuales.setDescripcion("Martillos, destornilladores y llaves");
-        catRepo.save(manuales);
-
         Producto p1 = new Producto();
         p1.setCodigo("TAL-001");
         p1.setNombre("Taladro Percutor 650W");
