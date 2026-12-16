@@ -27,7 +27,7 @@ public class BoletaService {
   @Autowired
   private BoletaRepository boletaRepository;
 
-  @Value("${app.services.productos.url:http://localhost:8083/api/productos}")
+  @Value("${app.services.productos.url:http://localhost:8083/api/v1/productos}")
   private String productosUrl;
 
   private final RestTemplate restTemplate = new RestTemplate();
