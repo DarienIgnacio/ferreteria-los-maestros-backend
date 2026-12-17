@@ -32,6 +32,7 @@ public class SecurityConfig {
           "/v3/api-docs/**", "/h2-console/**").permitAll()
 
         .requestMatchers(HttpMethod.GET, "/api/v1/productos/**", "/api/productos/**", "/api/v1/categorias/**").permitAll()
+        .requestMatchers(HttpMethod.PUT, "/api/v1/productos/**").permitAll()
 
         .requestMatchers("/api/v1/productos/**", "/api/v1/categorias/**").hasRole("ADMIN")
 

@@ -15,7 +15,7 @@ public class ProductoService {
   @Autowired
   private ProductoRepository repository;
 
-  @Value("${app.services.categorias.url:http://localhost:8082/api/categorias}")
+  @Value("${app.services.categorias.url:http://localhost:8082/api/v1/categorias}")
   private String categoriasUrl;
 
   private final RestTemplate restTemplate = new RestTemplate();
